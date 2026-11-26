@@ -11,6 +11,7 @@ brew "wget"
 
 # command line utils
 brew "htop"
+brew "img2pdf"
 brew "mupdf"
 brew "ncdu"
 brew "openjdk@17"
@@ -77,6 +78,7 @@ brew "pandoc"
 cask "nikitabobko/tap/aerospace"
 brew "FelixKratz/formulae/borders"
 cask "mediosz/tap/swipeaerospace"
+cask "raycast"
 
 # Casks
 cask "1password"
