@@ -56,6 +56,10 @@ defaults write com.flexibits.fantastical2.docktile AdaptToTheme -int "1";
 defaults write com.flexibits.fantastical2.docktile AlternativeIcon -int "10";
 defaults write com.flexibits.fantastical2.docktile IconHidesDate -int "0";
 
+# Google Chrome
+# cmd-l is AeroSpace's "focus right", so move "File > Open Location…" (address bar) to cmd-;
+defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Open Location…" "@;"
+
 # Hammerspoon
 defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 
