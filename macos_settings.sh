@@ -56,6 +56,9 @@ defaults write com.flexibits.fantastical2.docktile AdaptToTheme -int "1";
 defaults write com.flexibits.fantastical2.docktile AlternativeIcon -int "10";
 defaults write com.flexibits.fantastical2.docktile IconHidesDate -int "0";
 
+# Hammerspoon
+defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
+
 # Desktop
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false;    # Disable 'Click wallpaper to reveal desktop'
 defaults write com.apple.WindowManager GloballyEnabled -bool false;                     # Disable Stage Manager
