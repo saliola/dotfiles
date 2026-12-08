@@ -99,10 +99,10 @@ on-mode-changed = []
     # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-    # Open a terminal with alt + enter (like in i3). This opens a new ghostty
+    # Open a terminal with cmd + ctrl + enter. This opens a new ghostty
     # window in the CURRENT workspace by creating a new window on a running
     # ghostty process and pulling it the focused workspace.
-    alt-enter = '''exec-and-forget /bin/bash -c '
+    cmd-ctrl-enter = '''exec-and-forget /bin/bash -c '
         current=$(aerospace list-workspaces --focused)
         before=$(aerospace list-windows --all --json | jq -r ".[] | select(.\"app-name\"==\"Ghostty\") | .\"window-id\"" | sort)
         osascript -e "tell application \"Ghostty\"
@@ -125,7 +125,7 @@ on-mode-changed = []
     '''
 
     # Open a new Google Chrome window the CURRENT workspace.
-    alt-shift-enter = '''exec-and-forget /bin/bash -c '
+    cmd-ctrl-shift-enter = '''exec-and-forget /bin/bash -c '
         current=$(aerospace list-workspaces --focused)
         before=$(aerospace list-windows --all --json | jq -r ".[] | select(.\"app-name\"==\"Google Chrome\") | .\"window-id\"" | sort)
         osascript -e "tell application \"Google Chrome\"
@@ -148,77 +148,66 @@ on-mode-changed = []
     '''
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    alt-slash = 'layout tiles horizontal vertical'
-    alt-comma = 'layout accordion horizontal vertical'
+    cmd-slash = 'layout tiles horizontal vertical'
+    cmd-period = 'layout accordion horizontal vertical'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#fullscreen
-    alt-z = 'fullscreen'
-    alt-shift-z = 'macos-native-fullscreen'
-    alt-f = [
-        'layout floating',
-    ]
-    alt-shift-f = 'layout tiling'
+    cmd-shift-enter = 'fullscreen'
+    cmd-shift-space = 'layout floating tiling' # toggle floating/tiling
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-h = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop left'
-    alt-j = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop down'
-    alt-k = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop up'
-    alt-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop right'
+    cmd-h = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop left'
+    cmd-j = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop down'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop up'
+    cmd-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#macos-native-minimize
-    alt-m = 'macos-native-minimize'
+    cmd-m = 'macos-native-minimize'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
-    alt-shift-h = 'move --boundaries all-monitors-outer-frame --boundaries-action stop left'
-    alt-shift-j = 'move --boundaries all-monitors-outer-frame --boundaries-action stop down'
-    alt-shift-k = 'move --boundaries all-monitors-outer-frame --boundaries-action stop up'
-    alt-shift-l = 'move --boundaries all-monitors-outer-frame --boundaries-action stop right'
+    cmd-shift-h = 'move --boundaries all-monitors-outer-frame --boundaries-action stop left'
+    cmd-shift-j = 'move --boundaries all-monitors-outer-frame --boundaries-action stop down'
+    cmd-shift-k = 'move --boundaries all-monitors-outer-frame --boundaries-action stop up'
+    cmd-shift-l = 'move --boundaries all-monitors-outer-frame --boundaries-action stop right'
 
-    alt-ctrl-h = 'join-with left'
-    alt-ctrl-j = 'join-with down'
-    alt-ctrl-k = 'join-with up'
-    alt-ctrl-l = 'join-with right'
+    cmd-ctrl-h = 'join-with left'
+    cmd-ctrl-j = 'join-with down'
+    cmd-ctrl-k = 'join-with up'
+    cmd-ctrl-l = 'join-with right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-    ctrl-alt-minus = 'resize smart -50'
-    ctrl-alt-equal = 'resize smart +50'
-    ctrl-alt-backspace = 'flatten-workspace-tree'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
-    alt-3 = 'workspace 3'
-    alt-4 = 'workspace 4'
-    alt-5 = 'workspace 5'
-    alt-6 = 'workspace 6'
-    alt-7 = 'workspace 7'
-    alt-8 = 'workspace 8'
-    alt-9 = 'workspace 9'
-    alt-0 = 'workspace 0'
+    cmd-1 = 'workspace 1'
+    cmd-2 = 'workspace 2'
+    cmd-3 = 'workspace 3'
+    cmd-4 = 'workspace 4'
+    cmd-5 = 'workspace 5'
+    cmd-6 = 'workspace 6'
+    cmd-7 = 'workspace 7'
+    cmd-8 = 'workspace 8'
+    cmd-9 = 'workspace 9'
+    cmd-0 = 'workspace 0'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    alt-shift-1 = 'move-node-to-workspace 1'
-    alt-shift-2 = 'move-node-to-workspace 2'
-    alt-shift-3 = 'move-node-to-workspace 3'
-    alt-shift-4 = 'move-node-to-workspace 4'
-    alt-shift-5 = 'move-node-to-workspace 5'
-    alt-shift-6 = 'move-node-to-workspace 6'
-    alt-shift-7 = 'move-node-to-workspace 7'
-    alt-shift-8 = 'move-node-to-workspace 8'
-    alt-shift-9 = 'move-node-to-workspace 9'
-    alt-shift-0 = 'move-node-to-workspace 0'
+    cmd-shift-1 = 'move-node-to-workspace 1'
+    cmd-shift-2 = 'move-node-to-workspace 2'
+    cmd-shift-3 = 'move-node-to-workspace 3'
+    cmd-shift-4 = 'move-node-to-workspace 4'
+    cmd-shift-5 = 'move-node-to-workspace 5'
+    cmd-shift-6 = 'move-node-to-workspace 6'
+    cmd-shift-7 = 'move-node-to-workspace 7'
+    cmd-shift-8 = 'move-node-to-workspace 8'
+    cmd-shift-9 = 'move-node-to-workspace 9'
+    cmd-shift-0 = 'move-node-to-workspace 0'
 
     ctrl-left  = 'workspace prev --wrap-around'
     ctrl-right = 'workspace next --wrap-around'
     ctrl-shift-left  = ['move-node-to-workspace prev', 'workspace prev']
     ctrl-shift-right = ['move-node-to-workspace next', 'workspace next']
-    ctrl-shift-up = 'move-node-to-monitor --wrap-around left'
-    ctrl-shift-down = 'move-node-to-monitor --wrap-around right'
 
-    alt-leftSquareBracket = 'workspace prev --wrap-around'
-    alt-rightSquareBracket = 'workspace next --wrap-around'
-    alt-shift-leftSquareBracket = 'move-workspace-to-monitor --wrap-around prev'
-    alt-shift-rightSquareBracket = 'move-workspace-to-monitor --wrap-around next'
+    cmd-shift-leftSquareBracket = 'workspace prev --wrap-around'
+    cmd-shift-rightSquareBracket = 'workspace next --wrap-around'
 
     # # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     alt-tab = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
@@ -227,6 +216,7 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     alt-s = 'mode service'
     alt-r = 'mode resize'
+    alt-m = 'mode move'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -249,9 +239,55 @@ on-mode-changed = []
 [mode.resize.binding]
     minus     = 'resize smart -50'
     equal     = 'resize smart +50'
+    h         = 'resize width -50'   # narrower
+    l         = 'resize width +50'   # wider
+    k         = 'resize height -50'  # shorter
+    j         = 'resize height +50'  # taller
     backspace = ['flatten-workspace-tree', 'mode main']
     esc       = 'mode main'
     enter     = 'mode main'
+
+# 'move' binding mode: move the focused window around.
+# Moves within the screen keep you in the mode; jumps to another monitor or
+# workspace take the focus along and return to main. esc/enter leaves.
+[mode.move.binding]
+    esc   = 'mode main'
+    enter = 'mode main'
+
+    # Within the current workspace (stay in mode)
+    h = 'move --boundaries all-monitors-outer-frame --boundaries-action stop left'
+    j = 'move --boundaries all-monitors-outer-frame --boundaries-action stop down'
+    k = 'move --boundaries all-monitors-outer-frame --boundaries-action stop up'
+    l = 'move --boundaries all-monitors-outer-frame --boundaries-action stop right'
+
+    # To the monitor in that direction, focus follows, back to main
+    shift-h = ['move-node-to-monitor --focus-follows-window left', 'mode main']
+    shift-j = ['move-node-to-monitor --focus-follows-window down', 'mode main']
+    shift-k = ['move-node-to-monitor --focus-follows-window up', 'mode main']
+    shift-l = ['move-node-to-monitor --focus-follows-window right', 'mode main']
+
+    # To the next monitor (cycles), focus follows, back to main
+    tab = ['move-node-to-monitor --focus-follows-window --wrap-around next', 'mode main']
+
+    # To the previous/next workspace, focus follows (stay in mode)
+    leftSquareBracket  = 'move-node-to-workspace --focus-follows-window --wrap-around prev'
+    rightSquareBracket = 'move-node-to-workspace --focus-follows-window --wrap-around next'
+
+    # Move the whole workspace to the previous/next monitor, back to main
+    shift-leftSquareBracket  = ['move-workspace-to-monitor --wrap-around prev', 'mode main']
+    shift-rightSquareBracket = ['move-workspace-to-monitor --wrap-around next', 'mode main']
+
+    # To workspace N, focus follows, back to main
+    1 = ['move-node-to-workspace --focus-follows-window 1', 'mode main']
+    2 = ['move-node-to-workspace --focus-follows-window 2', 'mode main']
+    3 = ['move-node-to-workspace --focus-follows-window 3', 'mode main']
+    4 = ['move-node-to-workspace --focus-follows-window 4', 'mode main']
+    5 = ['move-node-to-workspace --focus-follows-window 5', 'mode main']
+    6 = ['move-node-to-workspace --focus-follows-window 6', 'mode main']
+    7 = ['move-node-to-workspace --focus-follows-window 7', 'mode main']
+    8 = ['move-node-to-workspace --focus-follows-window 8', 'mode main']
+    9 = ['move-node-to-workspace --focus-follows-window 9', 'mode main']
+    0 = ['move-node-to-workspace --focus-follows-window 0', 'mode main']
 
 [workspace-to-monitor-force-assignment]
     0 = 'secondary'
