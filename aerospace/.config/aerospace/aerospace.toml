@@ -218,6 +218,7 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     alt-s = 'mode service'
     alt-r = 'mode resize'
     alt-m = 'mode move'
+    cmd-shift-slash = 'mode help'  # cmd-? shows all shortcuts in the HUD
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -289,6 +290,12 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     8 = ['move-node-to-workspace --focus-follows-window 8', 'mode main']
     9 = ['move-node-to-workspace --focus-follows-window 9', 'mode main']
     0 = ['move-node-to-workspace --focus-follows-window 0', 'mode main']
+
+# 'help' binding mode: only shows the shortcut overview in the HUD (hud.lua).
+[mode.help.binding]
+    esc             = 'mode main'
+    enter           = 'mode main'
+    cmd-shift-slash = 'mode main'
 
 [workspace-to-monitor-force-assignment]
     0 = 'secondary'

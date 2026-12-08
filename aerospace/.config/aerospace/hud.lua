@@ -37,6 +37,35 @@ local modes = {
   },
 }
 
+modes.help = {
+  title = "SHORTCUTS",
+  keys = {
+    { "Windows" },
+    { "cmd h j k l",        "focus" },
+    { "cmd shift h j k l",  "move window" },
+    { "cmd ctrl h j k l",   "join with neighbour" },
+    { "opt tab / shift-tab", "cycle focus" },
+    { "cmd m",              "minimize" },
+    { "Workspaces" },
+    { "cmd 1-0",            "go to workspace" },
+    { "cmd shift 1-0",      "send window to workspace" },
+    { "cmd {  }",           "prev / next workspace" },
+    { "ctrl left / right",  "prev / next workspace" },
+    { "ctrl shift l / r",   "take window to prev / next workspace" },
+    { "Layout & apps" },
+    { "cmd /   cmd .",      "tiles / accordion" },
+    { "cmd shift space",    "toggle floating / tiling" },
+    { "cmd shift enter",    "fullscreen" },
+    { "cmd ctrl enter",     "new Ghostty window here" },
+    { "cmd ctrl shift enter", "new Chrome window here" },
+    { "Modes" },
+    { "opt m",              "move mode" },
+    { "opt r",              "resize mode" },
+    { "opt s",              "service mode" },
+    { "esc  cmd ?",         "close" },
+  },
+}
+
 local style = {
   textFont = "Menlo",
   textSize = 15,
@@ -53,11 +82,19 @@ local style = {
 
 local function render(mode)
   local width = 0
-  for _, k in ipairs(mode.keys) do width = math.max(width, utf8.len(k[1])) end
-  local lines = { mode.title .. " MODE", "" }
   for _, k in ipairs(mode.keys) do
-    lines[#lines + 1] = k[1] .. string.rep(" ", width - utf8.len(k[1]) + 3) .. k[2]
+    if k[2] then width = math.max(width, utf8.len(k[1])) end
   end
+  local lines = { mode.title .. (mode == modes.help and "" or " MODE") }
+  for _, k in ipairs(mode.keys) do
+    if k[2] then
+      lines[#lines + 1] = "  " .. k[1] .. string.rep(" ", width - utf8.len(k[1]) + 3) .. k[2]
+    else
+      lines[#lines + 1] = ""            -- section header
+      lines[#lines + 1] = k[1]
+    end
+  end
+  if not mode.keys[1][2] then else table.insert(lines, 2, "") end
   return table.concat(lines, "\n")
 end
 
