@@ -76,6 +76,13 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 80 "<dic
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 "<dict><key>enabled</key><false/></dict>"
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 "<dict><key>enabled</key><false/></dict>"
 
+# Disable screenshot shortcuts that clash with AeroSpace's cmd-shift-<n>
+# (28: shift-cmd-3, 30: shift-cmd-4, 184: shift-cmd-5)
+# The copy-to-clipboard variants (ctrl-shift-cmd-3/4) stay enabled.
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 28 "<dict><key>enabled</key><false/></dict>"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 30 "<dict><key>enabled</key><false/></dict>"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 184 "<dict><key>enabled</key><false/></dict>"
+
 # Global keyboard shortcuts (All Applications)
 defaults write "Apple Global Domain" NSUserKeyEquivalents -dict-add "Move to Built-in Retina Display" "~^\\U2193"
 defaults write "Apple Global Domain" NSUserKeyEquivalents -dict-add "Move to DELL U2515H" = "~^\\U2191"
@@ -91,6 +98,9 @@ defaults -currentHost write NSGlobalDomain com.apple.trackpad.fourFingerHorizSwi
 defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool false
 defaults write com.apple.dock showMissionControlGestureEnabled -bool false
 defaults write com.apple.dock showAppExposeGestureEnabled -bool false
+
+# Apply keyboard shortcut changes (com.apple.symbolichotkeys) without logging out
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 # Kill affected applications so that changes can take effect
 for app in "Dock" \
