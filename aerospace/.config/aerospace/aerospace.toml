@@ -47,7 +47,7 @@ automatically-unhide-macos-hidden-apps = true
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -188,7 +188,6 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     cmd-7 = 'workspace 7'
     cmd-8 = 'workspace 8'
     cmd-9 = 'workspace 9'
-    cmd-0 = 'workspace 0'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
     cmd-shift-1 = 'move-node-to-workspace 1'
@@ -200,7 +199,6 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     cmd-shift-7 = 'move-node-to-workspace 7'
     cmd-shift-8 = 'move-node-to-workspace 8'
     cmd-shift-9 = 'move-node-to-workspace 9'
-    cmd-shift-0 = 'move-node-to-workspace 0'
 
     ctrl-left  = 'workspace prev --wrap-around'
     ctrl-right = 'workspace next --wrap-around'
@@ -289,7 +287,6 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     7 = ['move-node-to-workspace --focus-follows-window 7', 'mode main']
     8 = ['move-node-to-workspace --focus-follows-window 8', 'mode main']
     9 = ['move-node-to-workspace --focus-follows-window 9', 'mode main']
-    0 = ['move-node-to-workspace --focus-follows-window 0', 'mode main']
 
 # 'help' binding mode: only shows the shortcut overview in the HUD (hud.lua).
 [mode.help.binding]
@@ -297,7 +294,7 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     enter           = 'mode main'
     cmd-shift-slash = 'mode main'
 
-# Docked: laptop 1-3, LG 4-7, BK550Y 8-0. Patterns are case-insensitive
+# Docked: laptop 1-3, LG 4-7, BK550Y 8-9. Patterns are case-insensitive
 # substrings of the names from `aerospace list-monitors`; the first one that
 # matches a connected monitor wins, so unplugged screens fall back gracefully.
 [workspace-to-monitor-force-assignment]
@@ -310,7 +307,6 @@ on-mode-changed = ['exec-and-forget open -g hammerspoon://aerospace-mode']
     7 = ['lg hdr', 'bk550y', 'built-in', 'main']
     8 = ['bk550y', 'lg hdr', 'built-in', 'main']
     9 = ['bk550y', 'lg hdr', 'built-in', 'main']
-    0 = ['bk550y', 'lg hdr', 'built-in', 'main']
 
 [[on-window-detected]]
     if.app-id = 'com.apple.finder'
