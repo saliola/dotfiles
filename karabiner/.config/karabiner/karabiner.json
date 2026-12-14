@@ -4,7 +4,47 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Claude Desktop: Enter = newline, Cmd+Enter = send",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.anthropic\\.claudefordesktop$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [{ "key_code": "return_or_enter" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.anthropic\\.claudefordesktop$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": { "key_code": "return_or_enter" },
+                                "to": [
+                                    {
+                                        "key_code": "return_or_enter",
+                                        "modifiers": ["left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "F2 to switch to Fantastical",
+                        "enabled": false,
                         "manipulators": [
                             {
                                 "from": { "key_code": "f2" },
@@ -15,6 +55,7 @@
                     },
                     {
                         "description": "F1 to switch to Todoist",
+                        "enabled": false,
                         "manipulators": [
                             {
                                 "from": { "key_code": "f1" },
