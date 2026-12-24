@@ -33,7 +33,7 @@ return {
                         python = {
                             -- SageMath.app's python; update the version with each new Sage. To find it:
                             --   sage --python -c "import sys; print(sys.executable)"
-                            pythonPath = '/var/tmp/sage-10.8-current/local/bin/python3',
+                            pythonPath = '/var/tmp/sage-10.9-current/local/bin/python3',
                             analysis = {
                                 typeCheckingMode = 'basic',
                                 diagnosticSeverityOverrides = {
