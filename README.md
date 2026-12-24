@@ -37,6 +37,11 @@ sh install.sh
     - search for "Keyboard Shortcuts"
     - click on the X under Quick Add Task to clear the shortcut
 
+- Use Cmd-Space for Raycast instead of Spotlight:
+    - go to System Settings > Keyboard > Keyboard Shortcuts > Spotlight
+    - uncheck "Show Spotlight search"
+    - open Raycast's settings and set the Raycast hotkey to Cmd-Space
+
 ## 'Reset' to configuration in the brewfile
 
 The following sequence of commands will install/uninstall packages to make the
