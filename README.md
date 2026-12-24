@@ -40,6 +40,13 @@ sh install.sh
     - uncheck "Show Spotlight search"
     - open Raycast's settings and set the Raycast hotkey to Cmd-Space
 
+- Set up OneDrive with two accounts (Settings > Account > Add an account):
+    - UdeM: syncs to `~/Library/CloudStorage/OneDrive-UniversitedeMontreal`, linked as `~/od`
+    - UQAM: syncs to `~/Library/CloudStorage/OneDrive-UQAM`, linked as `~/odu`
+    - `install.sh` creates both links; they work once the accounts are signed in
+
+- Install Cisco Secure Client (for UQAM and UdeM VPN); get it from UQAM, it is not in the brewfile
+
 - Grant permissions in System Settings > Privacy & Security > Accessibility
   (macOS 27.3+: "System & App Protection Override") to: AeroSpace, BetterTouchTool,
   Hammerspoon, Raycast and SwipeAeroSpace. Also approve Karabiner-Elements when

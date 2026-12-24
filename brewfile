@@ -101,6 +101,5 @@ cask "whatsapp"
 # Casks requiring password for installation
 cask "scansnap-home"
 cask "karabiner-elements"
-cask "owncloud"
 cask "sage"
 cask "zoom"

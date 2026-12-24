@@ -58,7 +58,8 @@ sh macos_settings.sh
 echo "Creating some symlinks in home directory"
 cd ~
 ln -s ~/Downloads dl
-ln -s ~/ownCloud oc
+ln -s ~/Library/CloudStorage/OneDrive-UniversitedeMontreal od
+ln -s ~/Library/CloudStorage/OneDrive-UQAM odu
 
 
 echo "Installing miniforge/conda"
