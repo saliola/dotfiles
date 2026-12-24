@@ -69,33 +69,33 @@ return {
                     auto_show_delay_ms = 0,
                 },
             },
-        },
-        sources = {
-            default = { 'lsp', 'path', 'snippets', 'buffer', },
-            providers = {
-                buffer = {
-                    name = "buffer",
-                    module = "blink.cmp.sources.buffer",
-                },
-                lsp = {
-                    name = "lsp",
-                    module = "blink.cmp.sources.lsp",
-                },
-                path = {
-                    name = "path",
-                    module = "blink.cmp.sources.path",
-                    opts = {
-                        trailing_slash = false,
-                        label_trailing_slash = true,
-                        get_cwd = function(ctx)
-                            return vim.fn.expand(("#%d:p:h"):format(ctx.bufnr))
-                        end,
-                        show_hidden = false,
+            sources = {
+                default = { 'lsp', 'path', 'snippets', 'buffer', },
+                providers = {
+                    buffer = {
+                        name = "buffer",
+                        module = "blink.cmp.sources.buffer",
                     },
-                },
-                snippets = {
-                    name = "snippets",
-                    module = "blink.cmp.sources.snippets",
+                    lsp = {
+                        name = "lsp",
+                        module = "blink.cmp.sources.lsp",
+                    },
+                    path = {
+                        name = "path",
+                        module = "blink.cmp.sources.path",
+                        opts = {
+                            trailing_slash = false,
+                            label_trailing_slash = true,
+                            get_cwd = function(ctx)
+                                return vim.fn.expand(("#%d:p:h"):format(ctx.bufnr))
+                            end,
+                            show_hidden_files_by_default = false,
+                        },
+                    },
+                    snippets = {
+                        name = "snippets",
+                        module = "blink.cmp.sources.snippets",
+                    },
                 },
             },
         },
