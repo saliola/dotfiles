@@ -48,7 +48,7 @@ cp swipeaerospace/Library/Preferences/club.mediosz.SwipeAeroSpace.plist ~/Librar
 
 echo "Setting shell for $USER"
 HOMEBREW_PREFIX="$(brew --prefix)"
-sudo chsh -s $HOMEBEW_PREFIX/bin/bash $USER
+sudo chsh -s $HOMEBREW_PREFIX/bin/bash $USER
 
 
 echo "Tweaking some macOS settings"
