@@ -43,6 +43,10 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
 
+# Experimental (0.22.0+): treat macOS native tabs (e.g. Ghostty tabs) as one window
+# instead of separate tiles. Needs a full AeroSpace restart, not just reload-config.
+experimental-native-tabs = true
+
 # List of workspaces that should stay alive even when they contain no windows,
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
