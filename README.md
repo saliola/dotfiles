@@ -40,6 +40,9 @@ sh install.sh
     - uncheck "Show Spotlight search"
     - open Raycast's settings and set the Raycast hotkey to Cmd-Space
 
+- Install the Microsoft apps (OneDrive, Outlook, Word, etc.) from UQAM's Microsoft 365,
+  not via brew: sign in at https://o365.uqam.ca with the UQAM account
+
 - Set up OneDrive with two accounts (Settings > Account > Add an account):
     - UdeM: syncs to `~/Library/CloudStorage/OneDrive-UniversitedeMontreal`, linked as `~/od`
     - UQAM: syncs to `~/Library/CloudStorage/OneDrive-UQAM`, linked as `~/odu`
