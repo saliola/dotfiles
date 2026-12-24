@@ -35,9 +35,9 @@ stow -v -t ~ bash
 stow -v -t ~ borders
 stow -v -t ~ ghostty
 stow -v -t ~ git
+stow -v -t ~ hammerspoon
 stow -v -t ~ inputrc
 stow -v -t ~ karabiner
-stow -v -t ~ kitty
 stow -v -t ~ nvim
 stow -v -t ~ sage
 
@@ -64,5 +64,6 @@ ln -s ~/ownCloud oc
 echo "Installing miniforge/conda"
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh -b
-conda config --set changeps1 false
-conda config --set auto_activate_base false
+# conda is not on the PATH yet, so call it by its full path
+~/miniforge3/bin/conda config --set changeps1 false
+~/miniforge3/bin/conda config --set auto_activate_base false

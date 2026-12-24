@@ -28,8 +28,6 @@ sh install.sh
 
 6. Log in / Download various other services / apps.
 
-7. Compile/Install SageMath.
-
 ## Manual configuration
 
 - Remove Todoist shortcut for quick-add (it is set to Option-Space):
@@ -41,6 +39,11 @@ sh install.sh
     - go to System Settings > Keyboard > Keyboard Shortcuts > Spotlight
     - uncheck "Show Spotlight search"
     - open Raycast's settings and set the Raycast hotkey to Cmd-Space
+
+- Grant permissions in System Settings > Privacy & Security > Accessibility
+  (macOS 27.3+: "System & App Protection Override") to: AeroSpace, BetterTouchTool,
+  Hammerspoon, Raycast and SwipeAeroSpace. Also approve Karabiner-Elements when
+  it asks.
 
 ## 'Reset' to configuration in the brewfile
 

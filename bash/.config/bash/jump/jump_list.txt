@@ -15,7 +15,6 @@ vim-conf -> "$HOME/.vim"
 
 # application directories
 apps -> "$HOME/Applications"
-sage -> "$HOME/Applications/sage"
 
 # various directories
 db -> "$HOME/Dropbox"

@@ -1,1 +1,1 @@
-dofile(os.getenv("HOME") .. "/git-repos/dotfiles/aerospace/.config/aerospace/hud.lua")
+dofile(os.getenv("HOME") .. "/.config/aerospace/hud.lua")

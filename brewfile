@@ -37,7 +37,6 @@ cask "font-victor-mono-nerd-font"
 brew "gh"
 brew "git"
 brew "git-lfs"
-brew "hub"
 brew "lazygit"
 brew "lighttpd"
 
@@ -57,7 +56,6 @@ brew "automake"
 brew "cmake"
 brew "curl"
 brew "gcc"
-brew "gfortran"
 brew "gnupg"
 brew "libtool"
 brew "meson"
@@ -76,9 +74,9 @@ brew "imagemagick"
 brew "pandoc"
 
 # aerospace + borders
-cask "nikitabobko/tap/aerospace"
-brew "FelixKratz/formulae/borders"
-cask "mediosz/tap/swipeaerospace"
+cask "nikitabobko/tap/aerospace", trusted: true
+brew "FelixKratz/formulae/borders", trusted: true
+cask "mediosz/tap/swipeaerospace", trusted: true
 cask "hammerspoon"
 cask "raycast"
 
@@ -104,4 +102,5 @@ cask "whatsapp"
 cask "fujitsu-scansnap-home"
 cask "karabiner-elements"
 cask "owncloud"
+cask "sage"
 cask "zoom"

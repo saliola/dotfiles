@@ -3,7 +3,7 @@
     email = saliola@gmail.com
 [core]
     editor = vi
-    excludesfile = /home/saliola/Dropbox/Configs/gitignore_global
+    excludesfile = ~/.config/git/ignore
 [alias]
     p = pull
     a = add
@@ -28,8 +28,6 @@
     tool = vimdiff
 [difftool]
     prompt = false
-[instaweb]
-    httpd = webrick
 [filter "lfs"]
     required = true
     clean = git-lfs clean -- %f

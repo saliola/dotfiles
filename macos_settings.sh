@@ -4,9 +4,9 @@
 # https://github.com/driesvints/dotfiles/blob/main/.macos
 # https://ryanmo.co/2017/01/05/setting-keyboard-shortcuts-from-terminal-in-macos/
 
-# Close any open System Preferences panes,
+# Close any open System Settings panes,
 # to prevent them from overriding settings we’re about to change
-osascript -e 'tell application "System Preferences" to quit'
+osascript -e 'tell application "System Settings" to quit'
 
 # Dock
 defaults write com.apple.dock tilesize -int 48
@@ -89,7 +89,6 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 184 "<di
 
 # Global keyboard shortcuts (All Applications)
 defaults write "Apple Global Domain" NSUserKeyEquivalents -dict-add "Move to Built-in Retina Display" "~^\\U2193"
-defaults write "Apple Global Domain" NSUserKeyEquivalents -dict-add "Move to DELL U2515H" = "~^\\U2191"
 
 # Trackpad
 # - Disable 3 and 4 finger horizontal swipes (Mission Control / App Switching)
@@ -110,5 +109,5 @@ defaults write com.apple.dock showAppExposeGestureEnabled -bool false
 for app in "Dock" \
     "Finder" \
     "Skim"; do
-    killall "${app}"
+    killall "${app}" || true    # not an error if the app is not running
 done
