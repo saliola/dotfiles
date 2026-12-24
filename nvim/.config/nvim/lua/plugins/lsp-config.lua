@@ -78,20 +78,13 @@ return {
             -- install and configure servers
             require('mason').setup()
 
-            local ensure_installed = vim.tbl_keys(server_configs)
-            local capabilities = require('blink.cmp').get_lsp_capabilities()
+            -- mason-lspconfig v2 enables installed servers automatically; settings
+            -- must be registered with vim.lsp.config() before its setup() runs
+            for name, cfg in pairs(server_configs) do
+                vim.lsp.config(name, cfg)
+            end
             require('mason-lspconfig').setup({
-                ensure_installed = ensure_installed,
-                automatic_installation = true,
-                handlers = {
-                    function(server_name)
-                        local server = server_configs[server_name] or {}
-                        -- This handles overriding only values explicitly passed via server_configs.
-                        -- Useful for disabling certain features of an LSP.
-                        server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-                        require('lspconfig')[server_name].setup(server)
-                    end,
-                },
+                ensure_installed = vim.tbl_keys(server_configs),
             })
 
             -- set up some key maps

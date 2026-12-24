@@ -1,5 +1,5 @@
--- python3
-vim.g.python3_host_prog = vim.fn.expand("~/.virtualenvs/neovim/bin/python3")
+-- python3 provider: disabled, no plugin uses it
+vim.g.loaded_python3_provider = 0
 
 -- appearance
 vim.cmd("set termguicolors")
